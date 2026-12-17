@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בודפשט בחורף · מוטי חוגג 60 · אתם מחליטים!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Rubik:wght@400;500;700&family=Amatic+SC:wght@700&display=swap">
+<style>
+:root{
+  --night:#0E1B33; --night2:#17294A; --night3:#1E3A66;
+  --snow:#F3F7FC; --ice:#8EC5E8; --ice2:#DCE9F6;
+  --gold:#F2B84B; --gold-dk:#B4690E; --red:#C0392B;
+  --ink:#14213D; --soft:#4A5568; --line:#D5E2F0;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:'Rubik',Arial,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,h4{font-family:'Fredoka','Rubik',Arial,sans-serif;margin:0;line-height:1.25}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(14,27,51,.96);backdrop-filter:blur(6px);color:var(--snow)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap}
+.brand{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;white-space:nowrap}
+.brand span{color:var(--gold)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav a{text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;color:#BFD3EA}
+.nav a:hover{background:var(--night3);color:var(--snow)}
+.me{display:flex;align-items:center;gap:8px;font-size:15px}
+.me b{color:var(--gold)}
+.me button{background:var(--night3);color:var(--snow);border:0;border-radius:999px;padding:6px 12px}
+@media(max-width:760px){
+  .topbar .wrap{gap:4px;padding-top:6px;padding-bottom:6px}
+  .nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto}
+  .nav a{white-space:nowrap;font-size:14px;padding:5px 10px}
+  .me{margin-right:auto}
+  .stop{grid-template-columns:56px 1fr;gap:10px}
+  .stops{padding:4px 14px 14px}
+  .day-head{padding:18px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0B1630 0%,#1E3A66 100%);color:var(--snow);padding:70px 0 0}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(40px,7vw,78px);font-weight:600}
+.hero h1 .g{color:var(--gold)}
+.hero .sub{font-family:'Fredoka',sans-serif;font-size:clamp(20px,3vw,28px);margin-top:10px}
+.hero .names{color:#BFD3EA;margin-top:6px}
+.skyline{display:block;width:100%;height:auto;margin-top:30px;position:relative;z-index:1}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.8;z-index:1;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) translateX(-40px)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+
+/* ---------- how it works ---------- */
+.how{background:var(--gold);color:var(--ink)}
+.how .wrap{padding:34px 20px}
+.how h2{font-size:32px}
+.how p.lead{font-size:19px;margin:8px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:rgba(255,255,255,.55);border-radius:18px;padding:16px 18px}
+.step b{font-family:'Fredoka',sans-serif;font-size:20px;display:block}
+.mode{margin-top:16px;padding:10px 14px;border-radius:12px;background:var(--night);color:var(--snow);font-size:15px}
+.mode.local{background:#7A2E22}
+
+/* ---------- sections ---------- */
+section.block{padding:56px 0}
+section.block.alt{background:#E8F0F9}
+section.block.dark{background:var(--night);color:var(--snow)}
+.sec-title{font-size:clamp(28px,4vw,40px)}
+.sec-sub{color:var(--soft);margin:6px 0 26px;font-size:18px}
+.dark .sec-sub{color:#BFD3EA}
+.hand{font-family:'Amatic SC','Rubik',sans-serif;font-weight:700;font-size:34px;color:var(--gold-dk)}
+.dark .hand{color:var(--gold)}
+
+/* ---------- day ---------- */
+.day{background:#fff;border-radius:var(--radius);box-shadow:0 10px 30px rgba(20,33,61,.07);margin-bottom:34px;overflow:hidden}
+.day-head{background:var(--night);color:var(--snow);padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.day-head .d{color:var(--gold);font-weight:700}
+.day-head h3{font-size:30px}
+.badge{background:var(--gold);color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:600;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.stops{padding:6px 26px 18px}
+.stop{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.stop:first-child{border-top:0}
+.stop .t{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--gold-dk);font-size:20px}
+.stop .ti{font-weight:700;font-size:19px}
+.stop .hw{color:var(--soft);font-size:15px}
+
+/* ---------- attraction ---------- */
+.attr{margin-top:14px;border:2px solid var(--ice2);border-radius:18px;overflow:hidden;background:var(--snow)}
+.attr-top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--ice2);flex-wrap:wrap}
+.attr-top h4{font-size:21px}
+.attr-body{padding:14px 16px}
+.attr-desc{margin:0 0 10px}
+.facts{margin:0 0 12px;padding:0;list-style:none}
+.facts li{border-right:4px solid var(--ice);padding-right:10px;margin:4px 0;font-size:15px}
+.gallery{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;min-height:40px}
+.gallery img{height:170px;width:auto;max-width:300px;object-fit:cover;border-radius:12px;scroll-snap-align:start;cursor:zoom-in;background:var(--ice2);flex:none}
+.gallery .ph{height:170px;min-width:240px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:60px;background:linear-gradient(160deg,#1E3A66,#8EC5E8);flex:none}
+.gal-note{font-size:12px;color:var(--soft);margin:2px 0 10px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 12px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vid .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vid .play span{background:var(--red);color:#fff;border-radius:14px;padding:8px 18px;font-size:22px}
+.vid .cap{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:14px;padding:18px 10px 6px}
+.vid iframe{width:100%;height:100%;border:0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.btn{display:inline-block;text-decoration:none;background:var(--ink);color:var(--snow);border:0;border-radius:999px;padding:8px 16px;font-weight:500;font-size:15px}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.dark .btn.ghost{border-color:var(--snow);color:var(--snow)}
+
+/* ratings */
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rbtn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;min-width:120px;text-align:right}
+.rbtn .l{font-weight:700}
+.rbtn .c{font-size:13px;color:var(--soft)}
+.rbtn.mine{border-color:var(--gold);background:#FFF5DD}
+.who{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{font-size:12px;background:var(--ice2);border-radius:999px;padding:1px 8px;color:var(--ink)}
+.chip.ex{background:#eee;color:#777;font-style:italic}
+
+/* poll */
+.poll{background:#fff;border-radius:var(--radius);padding:20px 22px;margin:16px 0;border:3px solid var(--gold);box-shadow:0 8px 24px rgba(180,105,14,.12)}
+.poll .pq{font-family:'Fredoka',sans-serif;font-size:23px;font-weight:600}
+.poll .ph{color:var(--soft);font-size:15px;margin-bottom:10px}
+.poll .tag{display:inline-block;background:var(--gold);color:var(--ink);font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.opts{display:grid;gap:8px}
+.opt{position:relative;text-align:right;border:2px solid var(--line);background:var(--snow);border-radius:14px;padding:10px 14px;overflow:hidden}
+.opt .bar{position:absolute;top:0;bottom:0;right:0;background:rgba(142,197,232,.35);transition:width .5s;z-index:0}
+.opt .in{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.opt .lab{font-weight:600}
+.opt .desc{font-size:13px;color:var(--soft);font-weight:400}
+.opt .cnt{font-family:'Fredoka',sans-serif;font-weight:600;white-space:nowrap}
+.opt.mine{border-color:var(--gold-dk);background:#FFF5DD}
+.opt.mine .lab::after{content:"  ✓ הבחירה שלך";color:var(--gold-dk);font-size:13px}
+.opt.lead .cnt::before{content:"🏆 "}
+.free{display:flex;gap:8px;margin-top:12px}
+.free input,.free textarea{flex:1;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.free button{white-space:nowrap}
+.answers{margin-top:10px;display:grid;gap:6px}
+.ans{background:var(--snow);border-radius:12px;padding:8px 12px;font-size:15px}
+.ans .a{font-weight:700}
+.ans .tm{color:var(--soft);font-size:12px;margin-right:6px}
+.ans.ex{opacity:.7;border:1px dashed #bbb}
+.exlab{font-size:11px;background:#999;color:#fff;border-radius:6px;padding:0 6px;margin-right:6px}
+
+/* chat */
+.chatbox{background:var(--night2);border-radius:var(--radius);padding:18px}
+.msgs{max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{background:var(--night3);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:85%;align-self:flex-start}
+.msg.mine{background:#2E5A3F;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.msg.ex{border:1px dashed #8EC5E8;opacity:.85}
+.msg .a{color:var(--gold);font-weight:700;font-size:14px}
+.msg .tm{color:#BFD3EA;font-size:12px;margin-right:6px}
+.msg .x{white-space:pre-wrap}
+.compose{display:flex;gap:8px;margin-top:12px}
+.compose textarea{flex:1;border:0;border-radius:14px;padding:10px 12px;min-height:52px;resize:vertical}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.quick button{background:transparent;color:#BFD3EA;border:1px solid #2B4C80;border-radius:999px;padding:4px 12px;font-size:14px}
+
+/* suggestions */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:20px}
+.scard{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(20,33,61,.06);display:flex;flex-direction:column;gap:6px}
+.scard.ex{border:2px dashed #bbb;opacity:.85}
+.scard h4{font-size:20px}
+.scard .meta{font-size:13px;color:var(--soft)}
+.form{background:#fff;border-radius:var(--radius);padding:20px;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.form label{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.form input,.form select,.form textarea{border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:400}
+.form .full{grid-column:1/-1}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+
+/* summary */
+.sumtable{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
+.sumtable th,.sumtable td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.sumtable th{background:var(--night);color:var(--snow);font-weight:500}
+.people{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}
+.person{background:#fff;border-radius:14px;padding:10px 14px;min-width:120px;box-shadow:0 4px 12px rgba(20,33,61,.06)}
+.person b{display:block;font-family:'Fredoka',sans-serif;font-size:18px}
+.prog{height:8px;background:var(--ice2);border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--gold)}
+
+/* modal / toast / lightbox */
+.modal{position:fixed;inset:0;background:rgba(14,27,51,.85);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:var(--snow);border-radius:24px;padding:26px;max-width:520px;width:100%}
+.modal h3{font-size:28px}
+.namegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:16px 0}
+.namegrid button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-family:'Fredoka',sans-serif;font-size:20px}
+.namegrid button:hover{border-color:var(--gold)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;z-index:120;transition:transform .3s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:110;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:20px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px}
+footer{background:var(--night);color:#BFD3EA;padding:30px 0;font-size:14px}
+
+/* ---------- live plan ---------- */
+.rules{background:#fff;border-radius:18px;padding:14px 18px;margin-bottom:22px;font-size:15px}
+.rules b{font-family:'Fredoka',sans-serif}
+.rules ul{margin:6px 0 0;padding-right:20px}
+.kbanner{background:#2E5A3F;color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:18px;font-weight:500}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pday{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(20,33,61,.07)}
+.pday h4{background:var(--night);color:var(--snow);padding:12px 16px;font-size:18px}
+.pday h4 small{display:block;color:var(--gold);font-family:'Rubik',sans-serif;font-size:13px;font-weight:500}
+.pitem{padding:10px 16px;border-top:1px solid var(--line);font-size:15px}
+.pitem:first-of-type{border-top:0}
+.pitem .pt{font-family:'Fredoka',sans-serif;color:var(--gold-dk);font-weight:600;margin-left:6px}
+.pitem .pn{font-weight:700}
+.st{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:middle}
+.st.lock{background:#14213D;color:#F2B84B}
+.st.maj{background:#DFF2E4;color:#1D5B2E}
+.st.tie{background:#FFE7C2;color:#8A4B00}
+.st.def{background:#EEE;color:#555}
+.st.kos{background:#2E5A3F;color:#fff}
+.st.drop{background:#F8D7D3;color:#8A2318}
+.st.new{background:var(--gold);color:var(--ink)}
+.pitem .why{display:block;color:var(--soft);font-size:13px}
+.admin{margin-top:28px;background:#fff;border-radius:18px;padding:16px 18px}
+.admin .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}
+.admin select{border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.locked-note{font-size:14px;color:#14213D;background:#FFF0C7;border-radius:10px;padding:6px 10px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- ===================== הגדרות: מלאו כאן את פרטי Supabase ===================== -->
+<script>
+const CONFIG = {
+  SUPABASE_URL: "https://jojcdtyuuffumuhgpcqn.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_uMkHhtKay03lSecITPTvWg_g7F4wzGx",
+  DEADLINE: "20 בדצמבר",   // עד מתי מצביעים (אפשר להשאיר ריק)
+  ADMIN_HASH: ""           // "טביעת האצבע" של סיסמת המארגנת. ראו README, "נעילת החלטות"
+};
+</script>
+<!-- ============================================================================= -->
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">בודפשט <span>❄</span> מוטי 60</div>
+    <nav class="nav">
+      <a href="#how">איך זה עובד</a>
+      <a href="#plan">התוכנית כרגע</a>
+      <a href="#days">כל האפשרויות</a>
+      <a href="#decide">החלטות כלליות</a>
+      <a href="#suggest">הצעת אטרקציה</a>
+      <a href="#chat">צ'אט</a>
+      <a href="#results">תוצאות</a>
+    </nav>
+    <div class="me">שלום <b id="meName">אורח/ת</b> <button onclick="openName()">החלפה</button></div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">טיול משפחתי · 27–30 בינואר 2027</div>
+    <h1>מוטי חוגג <span class="g">60</span><br>בבודפשט המושלגת</h1>
+    <div class="sub">4 ימים · 3 לילות · מלון Queen’s Court</div>
+    <div class="names">עפרה ומוטי · אדיר וזוהר · אושר ועדן · אופק</div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1920 360" aria-hidden="true">
+    <g fill="#F2B84B"><rect x="1020" y="140" width="820" height="110"/><rect x="1360" y="60" width="140" height="90"/><path d="M1340 62 Q1430 -80 1520 62 Z"/></g>
+    <g fill="#E9A632"><rect x="1060" y="100" width="26" height="40"/><rect x="1130" y="90" width="26" height="50"/><rect x="1200" y="100" width="26" height="40"/><rect x="1270" y="90" width="26" height="50"/><rect x="1570" y="90" width="26" height="50"/><rect x="1640" y="100" width="26" height="40"/><rect x="1710" y="90" width="26" height="50"/><rect x="1780" y="100" width="26" height="40"/></g>
+    <rect x="0" y="250" width="1920" height="110" fill="#0B1630"/>
+    <g stroke="#F2B84B" stroke-width="6" fill="none"><path d="M0 320 Q250 200 500 320 Q750 200 1000 320"/><line x1="0" y1="320" x2="1000" y2="320"/></g>
+    <g fill="#F2B84B"><rect x="230" y="200" width="40" height="120"/><rect x="730" y="200" width="40" height="120"/></g>
+    <g fill="#F2B84B" opacity=".25"><rect x="1020" y="280" width="820" height="10"/><rect x="1080" y="310" width="700" height="8"/></g>
+  </svg>
+</header>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>🗳 זו לא תוכנית סופית. אתם מחליטים!</h2>
+    <p class="lead">כל מה שכתוב פה הוא <b>הצעה</b>. הטיול ייקבע לפי מה שתבחרו כאן, ולכל אחד יש קול שווה. אפשר לשנות בחירה בכל רגע, לכתוב הערות חופשיות ולהציע אטרקציות חדשות. <span id="deadlineTxt"></span></p>
+    <div class="steps">
+      <div class="step"><b>1. בחרו מי אתם</b>לחצו על השם שלכם, כדי שנדע מי הצביע מה.</div>
+      <div class="step"><b>2. דרגו כל אטרקציה</b>❤️ חייבים · 👍 בסדר · 👎 לוותר. יש תמונות, סרטונים וקישורים לכל אחת.</div>
+      <div class="step"><b>3. הצביעו בהחלטות</b>בכל שאלה בוחרים תשובה מוכנה, או כותבים תשובה משלכם.</div>
+      <div class="step"><b>4. חסר משהו? תגידו!</b>הציעו אטרקציה, או כתבו בצ'אט מה הייתם משנים.</div>
+    </div>
+    <p style="margin:14px 0 0">👀 את הבחירות של כולם רואים מיד, ליד כל שאלה. ככה כולם יודעים מה המשפחה חושבת.</p>
+    <div class="mode" id="modeBox"></div>
+  </div>
+</section>
+
+<section class="block alt" id="plan">
+  <div class="wrap">
+    <h2 class="sec-title">📅 התוכנית כרגע, לפי ההצבעות שלכם</h2>
+    <p class="sec-sub">התוכנית הזאת נבנית אוטומטית מההצבעות ומתעדכנת עם כל קול חדש. רוצים לשנות אותה? הצביעו למטה.</p>
+    <div class="rules">
+      <b>⚙️ החוקים שלפיהם התוכנית נבנית</b>
+      <ul>
+        <li><b>רוב קובע:</b> בכל שאלה נבחרת התשובה עם הכי הרבה קולות.</li>
+        <li><b>תיקו או שעוד אין קולות:</b> נשארת ההצעה המקורית, עד שמישהו מכריע.</li>
+        <li><b>כשרות:</b> אם אפילו אחד מאיתנו צריך <u>רק</u> כשר, או שרוב המצביעים מעדיפים כשר, כל הארוחות המשותפות עוברות למסעדות כשרות.</li>
+        <li><b>👎 לוותר:</b> אטרקציה שרוב מי שדירג אותה (לפחות 3 אנשים) רוצים לוותר עליה יורדת מהתוכנית.</li>
+        <li><b>הצעות חדשות:</b> הצעה שלפחות 4 מתוך 7 בעדה נכנסת לתוכנית, ביום שהמציע/ה ביקש/ה.</li>
+        <li><b>🔒 נעילה:</b> המארגנת יכולה לנעול החלטה סופית (למשל אחרי הזמנה), ואז ההצבעה עליה נסגרת.</li>
+      </ul>
+    </div>
+    <div id="kosherBanner"></div>
+    <div class="pgrid" id="planGrid"></div>
+  </div>
+</section>
+
+<section class="block" id="days">
+  <div class="wrap">
+    <h2 class="sec-title">כל האפשרויות, יום אחר יום</h2>
+    <p class="sec-sub">לחצו על התמונות להגדלה ועל הסרטונים לצפייה. מתחת לכל אטרקציה אפשר לדרג ולכתוב הערה.</p>
+    <div id="daysBox"></div>
+  </div>
+</section>
+
+<section class="block alt" id="decide">
+  <div class="wrap">
+    <h2 class="sec-title">החלטות כלליות לכל הטיול</h2>
+    <p class="sec-sub">שאלות שנוגעות לכל הימים. גם כאן רואים מיד מה כל אחד בחר.</p>
+    <div id="generalPolls"></div>
+  </div>
+</section>
+
+<section class="block" id="suggest">
+  <div class="wrap">
+    <h2 class="sec-title">➕ רוצים להוסיף אטרקציה?</h2>
+    <p class="sec-sub">ראיתם משהו שווה? הוסיפו אותו כאן. כולם יכולים להצביע "גם אני בעד", והצעות עם רוב ייכנסו לתוכנית.</p>
+    <div class="form">
+      <label>שם האטרקציה<input id="sTitle" placeholder="לדוגמה: מערת פאל-וולג'י (Pálvölgyi)"></label>
+      <label>קישור (לא חובה)<input id="sLink" placeholder="https://..."></label>
+      <label>באיזה יום?<select id="sWhen"><option>לא משנה</option><option>רביעי 27.1</option><option>חמישי 28.1</option><option>שישי 29.1</option><option>שבת 30.1</option></select></label>
+      <label>במקום מה? (לא חובה)<input id="sInstead" placeholder="לדוגמה: במקום הסגוויי"></label>
+      <label class="full">למה זה שווה?<textarea id="sWhy" rows="2" placeholder="לדוגמה: מערה ענקית בתוך העיר, חם בפנים גם בחורף, סיור של שעה"></textarea></label>
+      <div class="full"><button class="btn gold" onclick="addSuggestion()">הוספת הצעה</button></div>
+    </div>
+    <div class="sgrid" id="suggList"></div>
+  </div>
+</section>
+
+<section class="block dark" id="chat">
+  <div class="wrap">
+    <h2 class="sec-title">💬 צ'אט משפחתי: יש משהו שהייתם משנים?</h2>
+    <p class="sec-sub">כתבו כאן כל רעיון, שאלה או בקשה. הכול נשמר, וכולם רואים.</p>
+    <div class="chatbox">
+      <div class="msgs" id="msgs"></div>
+      <div class="quick">
+        <button onclick="qp('הייתי משנה את...')">הייתי משנה את...</button>
+        <button onclick="qp('הייתי מוסיף/ה...')">הייתי מוסיף/ה...</button>
+        <button onclick="qp('יש לי שאלה על...')">יש לי שאלה על...</button>
+        <button onclick="qp('נשמע מושלם! 😍')">נשמע מושלם! 😍</button>
+      </div>
+      <div class="compose">
+        <textarea id="chatIn" placeholder="לדוגמה: אולי במקום האאוטלט נלך לשוק הקדוש? / אני לא בטוחה לגבי הסגוויי..."></textarea>
+        <button class="btn gold" onclick="sendChat()">שליחה</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="results">
+  <div class="wrap">
+    <h2 class="sec-title">📊 לוח התוצאות</h2>
+    <p class="sec-sub">ככה התוכנית נראית כרגע לפי ההצבעות. מתעדכן אוטומטית.</p>
+    <h3 style="font-size:22px">מי כבר השתתף?</h3>
+    <div class="people" id="people"></div>
+    <h3 style="font-size:22px;margin-bottom:10px">ההחלטות</h3>
+    <div style="overflow-x:auto"><table class="sumtable" id="sumPolls"></table></div>
+    <h3 style="font-size:22px;margin:24px 0 10px">דירוג האטרקציות</h3>
+    <div style="overflow-x:auto"><table class="sumtable" id="sumAttr"></table></div>
+    <div class="admin">
+      <b>🔒 אזור המארגנת</b>: נעילת החלטות סופיות (למשל אחרי שהזמנו).
+      <div id="adminBox"><button class="btn" style="margin-top:8px" onclick="adminLogin()">כניסה עם סיסמה</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    תמונות: ויקיפדיה וויקישיתוף (Wikimedia Commons), לפי הרישיונות שלהן · סרטונים: יוטיוב · נבנה באהבה למוטי 🎂
+  </div>
+</footer>
+
+<div class="modal" id="nameModal">
+  <div class="box">
+    <h3>מי אתם? 👋</h3>
+    <p>בחרו את השם שלכם, כדי שכולם יידעו מי בחר מה. אפשר להחליף בכל רגע.</p>
+    <div class="namegrid" id="nameGrid"></div>
+    <div class="free"><input id="otherName" placeholder="שם אחר..."><button class="btn" onclick="setName(document.getElementById('otherName').value)">אישור</button></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('on')"><img id="lbImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================== DATA ============================== */
+const PEOPLE = ["מוטי","עפרה","אדיר","זוהר","אושר","עדן","אופק"];
+
+const ATTR = {
+  szechenyi:{name:"מרחצאות סצ'ני",emoji:"♨️",
+    desc:"מתחם המרחצאות התרמיים הגדול באירופה, נפתח ב-1913. בינואר הבריכות החיצוניות מהבילות באוויר הקפוא.",
+    facts:["פתוח כל יום. שני–חמישי 07:00–20:00, שישי עד 22:00","כרטיס יומי מכ-36 €. כדאי להזמין אונליין","להביא בגד ים וכפכפים. אפשר לשכור מגבות","מרחצאות גלרט סגורים לשיפוץ עד 2028"],
+    wiki:["Széchenyi_thermal_bath"],
+    videos:[["F1v6Us9lCKc","סצ'ני בחורף"],["AjlIU7jpL7M","סיור במרחצאות בחורף"]],
+    links:[["האתר הרשמי","https://www.szechenyibath.hu/"],["כרטיסים","https://tickets.szechenyibath.hu/"],["מפה","https://maps.google.com/?q=Szechenyi+Thermal+Bath+Budapest"]]},
+  danube:{name:"טיילת הדנובה בערב",emoji:"🌉",
+    desc:"הפרלמנט המואר, אנדרטת הנעליים על גדת הדנובה וגשר השלשלאות. הליכה קצרה ושטוחה.",
+    facts:["מטרו M2 לתחנת Kossuth tér","הכי יפה אחרי השקיעה (כ-16:45)"],
+    wiki:["Hungarian_Parliament_Building","Shoes_on_the_Danube_Bank","Széchenyi_Chain_Bridge"],
+    videos:[["okANN40LM8E","סיור רגלי בצד פשט, כולל אנדרטת הנעליים"]],
+    links:[["מפה: הפרלמנט","https://maps.google.com/?q=Hungarian+Parliament+Building"],["מפה: אנדרטת הנעליים","https://maps.google.com/?q=Shoes+on+the+Danube+Bank"]]},
+  trofea:{name:"טרופאה גריל",emoji:"🥩",
+    desc:"מזנון ענק ועמדת גריל שמכינה במקום את הבשר שבוחרים. שתייה קלה ויין מקומי כלולים במחיר הערב.",
+    facts:["סניף רחוב קיראי (Király), כ-8 דק' הליכה מהמלון","יש הרבה בקר, עוף ודגים (חלקנו לא אוכלים חזיר)"],
+    wiki:["Hungarian_cuisine","Goulash"],
+    videos:[["Iv0A0pPvrtw","סיור אוכל הונגרי בבודפשט"]],
+    links:[["מפה","https://maps.google.com/?q=Trofea+Grill+Kiraly+utca+Budapest"]]},
+  hanna:{name:"חנה, מסעדה כשרה",emoji:"🍗",
+    desc:"מסעדה בשרית גלאט כשר ברובע היהודי. המגש הזוגי המפורסם: בקר, שניצל ועוף על צ'יפס ותפוחי אדמה.",
+    facts:["ברובע היהודי, הליכה קצרה מהמלון","ארוחות שבת משולמות מראש"],
+    wiki:["Kazinczy_Street_Synagogue","Dohány_Street_Synagogue"],
+    videos:[["Iv0A0pPvrtw","אוכל הונגרי בבודפשט"]],
+    links:[["מפה","https://maps.google.com/?q=Hanna+Kosher+Restaurant+Budapest"],["על מסעדת כרמל (חלופה כשרה)","https://offbeatbudapest.com/places/carmel-restaurant"]]},
+  segway:{name:"סיור סגוויי בעיר",emoji:"🛴",
+    desc:"סיור מודרך של כשעתיים: הבזיליקה, הפרלמנט, האופרה וכיכר הגיבורים. כולל הדרכה לפני היציאה.",
+    facts:["אפשר להזמין קבוצה פרטית לשבעתנו","בחורף מחלקים כפפות","לא מומלץ לבעלי בעיות לב","להזמין כחודש מראש"],
+    wiki:["St._Stephen's_Basilica","Heroes'_Square_(Budapest)","Hungarian_State_Opera"],
+    videos:[["KtVbi_cMYjQ","סיור סגוויי בבודפשט"]],
+    links:[["Yellow Zebra","https://www.yellowzebratours.com/"],["GetSegway","https://getsegway.hu/"]]},
+  hopon:{name:"אוטובוס תיירים (חלופה לסגוויי)",emoji:"🚌",
+    desc:"אוטובוס עולים-יורדים עם הדרכה קולית. חם, נוח, ומתאים לכל גיל.",
+    facts:["כרטיס ל-24 או ל-48 שעות","עוצר ליד כל האתרים הגדולים"],
+    wiki:["Andrássy_Avenue"],
+    videos:[["5yjN5BMXifk","סיור באוטובוס התיירים בבודפשט"]],
+    links:[["מפה: שדרות אנדראשי","https://maps.google.com/?q=Andrassy+Avenue+Budapest"]]},
+  market:{name:"השוק הגדול",emoji:"🥨",
+    desc:"השוק המקורה מ-1897. למעלה דוכני לאנגוש וגולאש, למטה פפריקה, ממתקים ומזכרות.",
+    facts:["ליד גשר החירות, תחנת Fővám tér","לנסות לאנגוש וקירטוש (עוגת ארובה)"],
+    wiki:["Great_Market_Hall_(Budapest)","Lángos","Kürtőskalács"],
+    videos:[["Qao4lL882ms","השוק הגדול"],["pS9lhLBsljw","לאנגוש בשוק"]],
+    links:[["מפה","https://maps.google.com/?q=Great+Market+Hall+Budapest"]]},
+  castle:{name:"הטירה של בודה ומצודת הדייגים",emoji:"🏰",
+    desc:"גבעת הטירה, כנסיית מתיאש וצריחי האגדה של מצודת הדייגים, עם התצפית הכי יפה על הפרלמנט.",
+    facts:["אוטובוס 16 מכיכר דאק, או הפוניקולר מגשר השלשלאות","להיות למעלה עד 16:15 בשביל השקיעה"],
+    wiki:["Fisherman's_Bastion","Buda_Castle","Matthias_Church"],
+    videos:[["q8kZlLpHlhs","הטירה ומצודת הדייגים בשלג"]],
+    links:[["מפה","https://maps.google.com/?q=Fisherman's+Bastion+Budapest"]]},
+  szimpla:{name:"בר החורבות Szimpla Kert (ערב זוגי)",emoji:"🍻",
+    desc:"בר החורבות הראשון והמפורסם בבודפשט, בבניין ישן ומעוצב בהמון פריטים משונים. 5 דק' מהמלון.",
+    facts:["ממש ליד המלון ברובע היהודי","אופציה אחת לערב הזוגי. כל זוג בוחר"],
+    wiki:["Ruin_bar","Gozsdu_udvar"],
+    videos:[["HnHjZcMQ1to","סיור ב-Szimpla Kert"]],
+    links:[["האתר הרשמי","https://szimpla.hu/"],["מפה","https://maps.google.com/?q=Szimpla+Kert"]]},
+  hills:{name:"גבעות בודה: רכבת ילדים, מגדל תצפית ורכבל",emoji:"🌲",
+    desc:"יער מושלג 20 דקות מהמרכז: רכבת שיניים, רכבת שמפעילים ילדים, מגדל התצפית אליזבת בנקודה הגבוהה בעיר, וירידה ברכבל פתוח.",
+    facts:["רכבת הילדים פועלת כל החורף, חוץ מימי שני","הרכבל: בינואר 10:00–15:30. הלוך-חזור כ-3,000 פורינט","הרכבל נסגר במזג אוויר גרוע. בודקים באותו בוקר"],
+    wiki:["Budapest_Children's_Railway","Elizabeth_Lookout,_Budapest","János-hegy","Budapest_Cog-wheel_Railway"],
+    videos:[["HY8wT4R2qew","רכבת הילדים"],["h0pPhnXEIoU","הרכבל ומגדל התצפית"]],
+    links:[["לוח זמנים: רכבת הילדים","https://gyermekvasut.hu/en/timetables"],["הרכבל","https://bkv.hu/en/content/chairlift_information"]]},
+  bend:{name:"עיקול הדנובה (חלופה: יום שלם)",emoji:"⛰️",
+    desc:"סנטנדרה הצבעונית, טירת ויֶשֶגְרָד מעל הנהר והבזיליקה של אסטרגום. טיול יום מאורגן או ואן פרטי.",
+    facts:["כ-8 שעות","מחליף גם את גבעות בודה וגם את המנוחה של שישי"],
+    wiki:["Danube_Bend","Visegrád","Szentendre","Esztergom_Basilica"],
+    videos:[["1VgkQ1mSZco","סנטנדרה בחורף"],["lTFnFfcdMWQ","עיקול הדנובה מרחפן"]],
+    links:[["טיול מאורגן לדוגמה","https://www.civitatis.com/en/budapest/danube-bend-day-trip/"]]},
+  cruise:{name:"שייט ארוחת ערב על הדנובה",emoji:"🛳️",
+    desc:"כשעתיים מול הפרלמנט והטירה המוארים, ארוחה של 4 מנות ומוזיקת פולק חיה. בחלק מהסירות אפשר לבקש שיר למוטי.",
+    facts:["בערך 85–90 € לאדם","יציאה בסביבות 19:30","להזמין שולחן קבוצתי"],
+    wiki:["Széchenyi_Chain_Bridge","Danube"],
+    videos:[["xiSjckyYvFk","ארוחת ערב על הדנובה"]],
+    links:[["שייט עם מוזיקה חיה","https://www.classictic.com/en/dinner___cruise_with_live_music/12645/837864"]]},
+  outlet:{name:"פרימייר אאוטלט בודפשט",emoji:"🛍️",
+    desc:"האאוטלט הגדול בהונגריה: כפר פתוח של 100+ מותגים, עם הנחות של 30% עד 70% כל השנה.",
+    facts:["פתוח כל יום 10:00–20:00","בביאטורבאג' (Biatorbágy), כ-25 דק' מערבה","לתכנן 3–4 שעות"],
+    wiki:[],
+    videos:[["81nXEqTx2R0","סיור באאוטלט"]],
+    links:[["האתר הרשמי (יש שם תמונות)","https://www.premieroutlet.hu/en"],["מפה","https://maps.google.com/?q=Premier+Outlet+Budapest+Biatorbagy"]]},
+  hotel:{name:"המלון: Queen’s Court Hotel & Residence",emoji:"🏨",
+    desc:"מלון 5 כוכבים ברחוב דוב 63, ברובע היהודי. בריכה מקורה, ג'קוזי וסאונה.",
+    facts:["צ'ק-אין 15:00, צ'ק-אאוט 11:00","שומרים מזוודות"],
+    wiki:["Erzsébetváros"],
+    videos:[],
+    links:[["דף המלון","https://www.booking.com/hotel/hu/queen-s-court-residence.html"],["מפה","https://maps.google.com/?q=Queen's+Court+Hotel+Dob+utca+63+Budapest"]]}
+};
+
+const POLLS = {
+  first:{q:"ארוחה ראשונה ביום רביעי בערב",help:"",options:[["trofea","טרופאה גריל","מזנון וגריל, כל אחד בוחר"],["hanna","חנה (כשר)","המגש הזוגי המפורסם"],["light","משהו קליל ליד המלון","אחרי יום ארוך"]]},
+  bath:{q:"מתי הולכים לסצ'ני?",help:"ההמלצה: ביום הנחיתה, כי החדרים מוכנים רק ב-15:00",options:[["wed","רביעי בבוקר, אחרי הנחיתה","יום חול, פחות עמוס"],["fri","שישי בערב","פתוח עד 22:00"],["skip","אני מוותר/ת על המרחצאות",""]]},
+  city:{q:"איך מסיירים בעיר ביום חמישי?",help:"",options:[["segway","סגוויי","הכי כיפי, קצת קר"],["hopon","אוטובוס תיירים","חם ונוח"],["walk","סיור רגלי מודרך",""],["boat","שייט יום בדנובה",""]]},
+  nature:{q:"יום הטבע (שישי)",help:"",options:[["hills","גבעות בודה","חצי יום: רכבת, מגדל ורכבל"],["bend","עיקול הדנובה","יום שלם מחוץ לעיר"],["rest","לוותר ולנוח","בוקר רגוע לפני הערב הגדול"]]},
+  bday:{q:"ארוחת יום ההולדת של מוטי (שישי בערב)",help:"מוטי, מותר גם לך להצביע 😉",options:[["cruise","שייט ארוחת ערב","מוזיקה חיה ואורות העיר"],["shabbat","ארוחת שבת כשרה","חנה או כרמל"],["steak","מסעדת סטייקים טובה",""],["surprise","הפתעה. תחליטו אתם",""]]},
+  sat:{q:"שבת: איך עושים אאוטלט ושדה?",help:"",options:[["van","ואן פרטי ליום","מלון ← אאוטלט ← שדה, המזוודות בוואן"],["taxi","מוניות וחזרה למלון","זול יותר, יותר נסיעות"],["skipout","מוותרים על האאוטלט","עוד זמן בעיר"]]},
+  couples:{q:"זמן זוגי",help:"כל זוג יעשה מה שהוא רוצה",options:[["thu","ערב חמישי",""],["satam","בוקר שבת, קפה זוגי",""],["both","גם וגם",""],["none","לא צריך, רק משפחה",""]]},
+  kosher:{q:"האם מישהו צריך כשרות או שמירת שבת?",help:"חשוב לנו לדעת כדי לבחור מסעדות",options:[["yes","כן, רק כשר",""],["prefer","מעדיף/ה כשר, אבל גמיש/ה",""],["no","לא צריך",""]]},
+  pace:{q:"איזה קצב טיול מתאים לך?",help:"",options:[["chill","רגוע, עם הרבה הפסקות",""],["mid","מאוזן, כמו בתוכנית",""],["full","להספיק כמה שיותר!",""]]}
+};
+
+const DAYS = [
+  {d:"יום 1 · רביעי, 27 בינואר",title:"נוחתים מוקדם, טובלים במים חמים",badge:"קבלת פנים חמה",stops:[
+    ["07:00","נחיתה בשדה התעופה","ביקורת דרכונים ומזוודות, ואז 2 מוניות Bolt/Uber למלון (כ-35 דק')"],
+    ["08:30","משאירים מזוודות במלון ואוכלים ארוחת בוקר","המלון שומר מזוודות. מבקשים צ'ק-אין מוקדם","hotel"],
+    ["10:30","מרחצאות סצ'ני","10 דק' הליכה לאוקטוגון ומטרו M1 לתחנת Széchenyi fürdő. עד בערך 14:30","szechenyi","bath"],
+    ["15:00","צ'ק-אין, מנוחה ובריכת המלון","חוזרים ב-M1 ונחים אחרי הטיסה"],
+    ["17:30","הדנובה בין ערביים","מטרו M2 לתחנת Kossuth tér","danube"],
+    ["19:30","ארוחה משפחתית ראשונה","ראו את האפשרויות ואת ההצבעה למטה","trofea","first"],
+    ["","חלופה כשרה לארוחה","","hanna"]
+  ]},
+  {d:"יום 2 · חמישי, 28 בינואר",title:"מגלגלים את העיר, ואז לטירה",badge:"יום עיר",stops:[
+    ["10:00","סיור בעיר: סגוויי או אוטובוס","נקודת מפגש במרכז, מטרו M1 או 20 דק' הליכה","segway","city"],
+    ["","החלופה: אוטובוס תיירים","","hopon"],
+    ["12:30","צהריים בשוק הגדול","הליכה ברחוב ואצי (15 דק')","market"],
+    ["14:30","הטירה של בודה ומצודת הדייגים בשקיעה","אוטובוס 16 מכיכר דאק","castle"],
+    ["20:00","ערב זוגי 💛","כל זוג לדרכו. הנה רעיון אחד:","szimpla","couples"]
+  ]},
+  {d:"יום 3 · שישי, 29 בינואר · 🎂",title:"היום של מוטי: יער, ואז הדנובה",badge:"מזל טוב 60!",stops:[
+    ["08:30","ארוחת בוקר חגיגית והפתעה למוטי","במלון. נר, כרטיס ושיר"],
+    ["09:30","גבעות בודה: רכבת שיניים, רכבת ילדים, מגדל תצפית ורכבל","מטרו M2 ל-Széll Kálmán tér, ומשם חשמלית 59/61","hills","nature"],
+    ["","החלופה: יום שלם בעיקול הדנובה","","bend"],
+    ["15:00","מנוחה: ספא במלון ומתארגנים לערב",""],
+    ["19:30","ארוחת יום ההולדת","2 מוניות לרציף או למסעדה","cruise","bday"]
+  ]},
+  {d:"יום 4 · שבת, 30 בינואר",title:"קפה, קניות, הביתה",badge:"קניות וטסים",stops:[
+    ["08:30","ארוחת בוקר בנחת","הזדמנות אחרונה לבריכה"],
+    ["09:30","שעת קפה זוגית ☕","קפה ניו יורק (10 דק' הליכה) או ז'רבו"],
+    ["10:45","צ'ק-אאוט עד 11:00",""],
+    ["11:30","פרימייר אאוטלט בודפשט","כ-25 דק' מערבה. לתכנן 3–4 שעות","outlet","sat"],
+    ["15:30","לשדה התעופה","כ-40 דק'. שעת הטיסה: [להשלים]"]
+  ]}
+];
+const GENERAL_POLLS = ["kosher","pace"];
+
+/* Examples: shown with a "דוגמה" label and never counted */
+const EXAMPLES = {
+  chat:[{author:"דוגמה",value:"היי כולם! אני חושב שכדאי להוסיף את מערת פאל-וולג'י בשישי. חם בפנים גם בחורף 🙂 מה אתם אומרים?",created_at:"2026-12-16T12:00:00Z"}],
+  suggest:[{id:"ex1",author:"דוגמה",extra:{title:"מערת פאל-וולג'י (Pálvölgyi)",link:"",when:"שישי 29.1",instead:"",why:"מערת נטיפים ענקית בתוך העיר, סיור של כשעה"},created_at:"2026-12-16T12:00:00Z"}],
+  text:{city:[{author:"דוגמה",value:"אני בעד סגוויי, אבל רק אם לא יורד שלג כבד",created_at:"2026-12-16T12:00:00Z"}]},
+  comment:{szechenyi:[{author:"דוגמה",value:"חשוב לקחת כפכפים! ואפשר להזמין תא פרטי",created_at:"2026-12-16T12:00:00Z"}]}
+};
+
+/* ============================== STORAGE ============================== */
+const REMOTE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+const LKEY = "bp-moti60-entries";
+let ENTRIES = [];
+
+async function loadAll(){
+  try{
+    if(REMOTE){
+      const r = await fetch(CONFIG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/entries?select=*&order=id.asc",{headers:hdr()});
+      if(!r.ok) throw new Error(r.status);
+      ENTRIES = await r.json();
+    }else{
+      try{ ENTRIES = JSON.parse(localStorage.getItem(LKEY)||"[]"); }catch(e){ ENTRIES = []; }
+    }
+  }catch(e){ console.warn("load failed",e); toast("⚠️ לא הצלחנו לטעון את הנתונים. נסו לרענן"); }
+  refresh();
+}
+function hdr(){ const k=CONFIG.SUPABASE_ANON_KEY.trim(); const h={"apikey":k,"Content-Type":"application/json"}; if(k.startsWith("eyJ")) h["Authorization"]="Bearer "+k; return h; }
+async function save(kind,key,value,extra){
+  if(!ME){ openName(); return false; }
+  const row = {kind,key,author:ME,value:value==null?null:String(value),extra:extra||null};
+  try{
+    if(REMOTE){
+      const r = await fetch(CONFIG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/entries",{method:"POST",headers:Object.assign(hdr(),{"Prefer":"return=representation"}),body:JSON.stringify(row)});
+      if(!r.ok) throw new Error(await r.text());
+      const out = await r.json(); ENTRIES.push(...out);
+    }else{
+      row.id = Date.now(); row.created_at = new Date().toISOString();
+      ENTRIES.push(row); localStorage.setItem(LKEY,JSON.stringify(ENTRIES));
+    }
+    refresh(); toast("נשמר ✓"); return true;
+  }catch(e){ console.warn(e); toast("⚠️ השמירה נכשלה. נסו שוב"); return false; }
+}
+
+/* ============================== HELPERS ============================== */
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tm = iso=>{ try{ return new Date(iso).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } };
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),1800); }
+const safeUrl = u=>/^https?:\/\//i.test(u||"")?u:"";
+
+function latest(kind,key){ // author -> latest entry
+  const m = {};
+  for(const e of ENTRIES){ if(e.kind===kind && e.key===key) m[e.author]=e; }
+  return m;
+}
+function list(kind,key){ return ENTRIES.filter(e=>e.kind===kind && (key===undefined || e.key===key)); }
+function pollCounts(pid){
+  const c={}; POLLS[pid].options.forEach(o=>c[o[0]]=[]);
+  Object.values(latest("vote",pid)).forEach(e=>{ if(c[e.value]) c[e.value].push(e.author); });
+  return c;
+}
+
+/* ============================== NAME ============================== */
+let ME = localStorage.getItem("bp-moti60-me")||"";
+function openName(){
+  $("nameGrid").innerHTML = PEOPLE.map(p=>`<button onclick="setName('${p}')">${p}</button>`).join("");
+  $("nameModal").classList.add("on");
+}
+function setName(n){
+  n=(n||"").trim(); if(!n) return;
+  ME=n; localStorage.setItem("bp-moti60-me",n); $("meName").textContent=n;
+  $("nameModal").classList.remove("on"); refresh(); toast("היי "+n+"! 👋");
+}
+
+/* ============================== RENDER (static) ============================== */
+function attrHTML(id){
+  const a=ATTR[id];
+  return `<div class="attr" id="a-${id}">
+    <div class="attr-top"><h4>${a.emoji} ${esc(a.name)}</h4></div>
+    <div class="attr-body">
+      <p class="attr-desc">${esc(a.desc)}</p>
+      <ul class="facts">${a.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+      <div class="gallery" data-wiki='${esc(JSON.stringify(a.wiki))}' data-emoji="${a.emoji}" id="g-${id}"><div class="ph">${a.emoji}</div></div>
+      <div class="gal-note" id="gn-${id}"></div>
+      ${a.videos.length?`<div class="vids">${a.videos.map(v=>`<div class="vid" onclick="playVid(this,'${v[0]}')"><img loading="lazy" src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt=""><div class="play"><span>▶</span></div><div class="cap">${esc(v[1])}</div></div>`).join("")}</div>`:""}
+      <div class="links">${a.links.map(l=>`<a class="btn ghost" target="_blank" rel="noopener" href="${l[1]}">${esc(l[0])} ↗</a>`).join("")}${a.videos.map(v=>`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v[0]}">ביוטיוב ↗</a>`).slice(0,1).join("")}</div>
+      <div class="rate" id="r-${id}"></div>
+      <div class="free"><input id="ci-${id}" placeholder="הערה על ${esc(a.name)}... (לדוגמה: חשוב לקחת כפכפים!)" onkeydown="if(event.key==='Enter')sendComment('${id}')"><button class="btn" onclick="sendComment('${id}')">שליחה</button></div>
+      <div class="answers" id="c-${id}"></div>
+    </div></div>`;
+}
+function pollHTML(pid){
+  const p=POLLS[pid];
+  return `<div class="poll" id="p-${pid}">
+    <span class="tag">🗳 הצבעה</span>
+    <div class="pq">${esc(p.q)}</div>
+    ${p.help?`<div class="ph">${esc(p.help)}</div>`:`<div class="ph">בחרו תשובה, ואפשר גם לכתוב משהו משלכם</div>`}
+    <div class="opts" id="po-${pid}"></div>
+    <div class="free"><input id="pt-${pid}" placeholder="תשובה אחרת או הערה (חופשי)..." onkeydown="if(event.key==='Enter')sendText('${pid}')"><button class="btn" onclick="sendText('${pid}')">שליחה</button></div>
+    <div class="answers" id="pa-${pid}"></div>
+  </div>`;
+}
+function renderStatic(){
+  $("daysBox").innerHTML = DAYS.map(d=>`<div class="day">
+    <div class="day-head"><div><div class="d">${esc(d.d)}</div><h3>${esc(d.title)}</h3></div><span class="badge">${esc(d.badge)}</span></div>
+    <div class="stops">${d.stops.map(s=>`<div class="stop"><div class="t">${esc(s[0])}</div><div>
+      <div class="ti">${esc(s[1])}</div>${s[2]?`<div class="hw">${esc(s[2])}</div>`:""}
+      ${s[3]?attrHTML(s[3]):""}${s[4]?pollHTML(s[4]):""}
+    </div></div>`).join("")}</div></div>`).join("");
+  $("generalPolls").innerHTML = GENERAL_POLLS.map(pollHTML).join("");
+  $("deadlineTxt").textContent = CONFIG.DEADLINE?("מצביעים עד "+CONFIG.DEADLINE+", ואז סוגרים ומזמינים."):"";
+  $("modeBox").className = "mode"+(REMOTE?"":" local");
+  $("modeBox").innerHTML = REMOTE
+    ? "✅ מחובר למאגר המשותף. כל מה שתבחרו נשמר ומופיע אצל כל המשפחה."
+    : "⚠️ מצב הדגמה: הבחירות נשמרות רק במכשיר הזה. כדי שכל המשפחה תראה, צריך לחבר את המאגר (הוראות בקובץ README).";
+  // snow
+  const h=document.querySelector(".hero");
+  for(let i=0;i<38;i++){const f=document.createElement("div");f.className="flake";f.textContent=Math.random()<.5?"❄":"•";
+    f.style.right=(Math.random()*100)+"%";f.style.fontSize=(8+Math.random()*16)+"px";
+    f.style.animationDuration=(7+Math.random()*10)+"s";f.style.animationDelay=(-Math.random()*15)+"s";h.appendChild(f);}
+  setupGalleries();
+}
+
+/* ============================== RENDER (dynamic) ============================== */
+const RATES=[["love","❤️ חייבים!"],["ok","👍 בסדר"],["skip","👎 לוותר"]];
+function chips(names){ return names.length?`<div class="who">${names.map(n=>`<span class="chip">${esc(n)}</span>`).join("")}</div>`:""; }
+function ansHTML(e,ex){ return `<div class="ans${ex?" ex":""}"><span class="a">${esc(e.author)}</span>${ex?'<span class="exlab">דוגמה</span>':""}<span class="tm">${tm(e.created_at)}</span><div>${esc(e.value)}</div></div>`; }
+
+function refresh(){
+  if(ME) $("meName").textContent=ME;
+  // polls
+  Object.keys(POLLS).forEach(pid=>{
+    const box=$("po-"+pid); if(!box) return;
+    const c=pollCounts(pid), total=Object.values(c).reduce((s,a)=>s+a.length,0);
+    const max=Math.max(0,...Object.values(c).map(a=>a.length));
+    const mine=(latest("vote",pid)[ME]||{}).value;
+    box.innerHTML = POLLS[pid].options.map(o=>{
+      const n=c[o[0]].length, pct=total?Math.round(n*100/total):0;
+      return `<button class="opt${mine===o[0]?" mine":""}${n&&n===max?" lead":""}" onclick="vote('${pid}','${o[0]}')">
+        <div class="bar" style="width:${pct}%"></div>
+        <div class="in"><div><div class="lab">${esc(o[1])}</div>${o[2]?`<div class="desc">${esc(o[2])}</div>`:""}${chips(c[o[0]])}</div><div class="cnt">${n} · ${pct}%</div></div>
+      </button>`;}).join("") + (lockOf(pid)?`<div class="locked-note">🔒 ההחלטה ננעלה: <b>${esc(optLabel(pid,lockOf(pid)))}</b>. ההצבעה סגורה. עדיין אפשר לכתוב הערה.</div>`:"") + `<div class="ph" style="margin:4px 0 0">${total} מתוך ${PEOPLE.length} הצביעו${total<PEOPLE.length?". מחכים ל: "+PEOPLE.filter(p=>!Object.values(c).some(a=>a.includes(p))).join(", "):" 🎉"}</div>`;
+    const ex=(EXAMPLES.text[pid]||[]).map(e=>ansHTML(e,true)).join("");
+    $("pa-"+pid).innerHTML = ex + list("text",pid).map(e=>ansHTML(e)).join("");
+  });
+  // attractions
+  Object.keys(ATTR).forEach(id=>{
+    const box=$("r-"+id); if(!box) return;
+    const m=latest("rate",id), mine=(m[ME]||{}).value;
+    box.innerHTML = RATES.map(r=>{
+      const names=Object.values(m).filter(e=>e.value===r[0]).map(e=>e.author);
+      return `<button class="rbtn${mine===r[0]?" mine":""}" onclick="rate('${id}','${r[0]}')"><div class="l">${r[1]}</div><div class="c">${names.length} אנשים</div>${chips(names)}</button>`;
+    }).join("");
+    const ex=(EXAMPLES.comment[id]||[]).map(e=>ansHTML(e,true)).join("");
+    $("c-"+id).innerHTML = ex + list("comment",id).map(e=>ansHTML(e)).join("");
+  });
+  renderChat(); renderSugg(); renderSummary(); renderPlan(); renderAdmin();
+}
+function renderChat(){
+  const box=$("msgs"); const atBottom = box.scrollHeight-box.scrollTop-box.clientHeight<60;
+  const ex=EXAMPLES.chat.map(e=>`<div class="msg ex"><span class="a">${esc(e.author)}</span><span class="exlab">דוגמה</span><span class="tm">${tm(e.created_at)}</span><div class="x">${esc(e.value)}</div></div>`).join("");
+  box.innerHTML = ex + list("chat").map(e=>`<div class="msg${e.author===ME?" mine":""}"><span class="a">${esc(e.author)}</span><span class="tm">${tm(e.created_at)}</span><div class="x">${esc(e.value)}</div></div>`).join("");
+  if(atBottom || !renderChat._done){ box.scrollTop=box.scrollHeight; renderChat._done=true; }
+}
+function renderSugg(){
+  const card=(s,ex)=>{
+    const x=s.extra||{}; const sid=String(s.id);
+    const ups=ex?[]:Object.values(latest("svote",sid)).filter(e=>e.value==="up").map(e=>e.author);
+    const mine=ups.includes(ME);
+    const link=safeUrl(x.link);
+    return `<div class="scard${ex?" ex":""}">
+      <h4>📍 ${esc(x.title)} ${ex?'<span class="exlab">דוגמה</span>':""}</h4>
+      <div class="meta">הציע/ה: <b>${esc(s.author)}</b> · ${tm(s.created_at)} · ${esc(x.when||"")}${x.instead?" · במקום: "+esc(x.instead):""}</div>
+      ${x.why?`<div>${esc(x.why)}</div>`:""}
+      ${link?`<a class="btn ghost" style="align-self:flex-start" target="_blank" rel="noopener" href="${esc(link)}">לקישור ↗</a>`:""}
+      ${ex?`<div class="meta">כך תיראה הצעה שלכם. כולם יוכלו ללחוץ "גם אני בעד"</div>`:
+      `<div><button class="btn ${mine?"":"gold"}" onclick="svote('${sid}','${mine?"down":"up"}')">${mine?"✓ בעד (ביטול)":"👍 גם אני בעד"}</button> <b>${ups.length}</b> בעד</div>${chips(ups)}`}
+    </div>`;
+  };
+  $("suggList").innerHTML = EXAMPLES.suggest.map(s=>card(s,true)).join("") + list("suggest").map(s=>card(s,false)).join("");
+}
+function renderSummary(){
+  const pids=Object.keys(POLLS);
+  $("people").innerHTML = PEOPLE.map(p=>{
+    const done=pids.filter(pid=>latest("vote",pid)[p]).length;
+    return `<div class="person"><b>${esc(p)}</b>${done}/${pids.length} החלטות<div class="prog"><i style="width:${Math.round(done*100/pids.length)}%"></i></div></div>`;
+  }).join("");
+  $("sumPolls").innerHTML = `<tr><th>שאלה</th><th>מוביל כרגע</th><th>הצביעו</th><th></th></tr>` + pids.map(pid=>{
+    const c=pollCounts(pid); const tot=Object.values(c).reduce((s,a)=>s+a.length,0);
+    let best=null,bn=0,tie=false; POLLS[pid].options.forEach(o=>{const n=c[o[0]].length; if(n>bn){best=o;bn=n;tie=false;} else if(n&&n===bn) tie=true;});
+    const lead = !best?"עוד אין הצבעות": (tie?"תיקו! "+POLLS[pid].options.filter(o=>c[o[0]].length===bn).map(o=>o[1]).join(" / "):"🏆 "+best[1]+" ("+bn+")");
+    return `<tr><td>${esc(POLLS[pid].q)}</td><td>${esc(lead)}</td><td>${tot}/${PEOPLE.length}</td><td><a href="#p-${pid}">להצבעה ←</a></td></tr>`;
+  }).join("");
+  $("sumAttr").innerHTML = `<tr><th>אטרקציה</th><th>❤️</th><th>👍</th><th>👎</th><th></th></tr>` + Object.keys(ATTR).map(id=>{
+    const m=Object.values(latest("rate",id)); const n=v=>m.filter(e=>e.value===v).length;
+    return `<tr><td>${ATTR[id].emoji} ${esc(ATTR[id].name)}</td><td>${n("love")}</td><td>${n("ok")}</td><td>${n("skip")}</td><td><a href="#a-${id}">לאטרקציה ←</a></td></tr>`;
+  }).join("");
+}
+
+/* ============================== ACTIONS ============================== */
+function vote(pid,oid){ if(lockOf(pid)){ toast("🔒 ההחלטה הזו כבר ננעלה"); return; } save("vote",pid,oid); }
+function rate(id,v){ save("rate",id,v); }
+async function sendText(pid){ const i=$("pt-"+pid); if(!i.value.trim()) return; if(await save("text",pid,i.value.trim())) i.value=""; }
+async function sendComment(id){ const i=$("ci-"+id); if(!i.value.trim()) return; if(await save("comment",id,i.value.trim())) i.value=""; }
+async function sendChat(){ const i=$("chatIn"); if(!i.value.trim()) return; if(await save("chat","main",i.value.trim())){ i.value=""; const b=$("msgs"); b.scrollTop=b.scrollHeight; } }
+function qp(t){ const i=$("chatIn"); i.value=t+" "; i.focus(); }
+async function addSuggestion(){
+  const t=$("sTitle").value.trim(); if(!t){ toast("כתבו שם לאטרקציה"); return; }
+  const ok=await save("suggest","new",t,{title:t,link:$("sLink").value.trim(),when:$("sWhen").value,instead:$("sInstead").value.trim(),why:$("sWhy").value.trim()});
+  if(ok){ ["sTitle","sLink","sInstead","sWhy"].forEach(x=>$(x).value=""); }
+}
+function svote(sid,v){ save("svote",sid,v); }
+function playVid(el,id){ el.onclick=null; el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="video"></iframe>`; }
+
+/* ============================== PHOTOS (Wikipedia / Commons) ============================== */
+function setupGalleries(){
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ io.unobserve(en.target); loadGallery(en.target); } }),{rootMargin:"400px"});
+  document.querySelectorAll(".gallery").forEach(g=>io.observe(g));
+}
+async function loadGallery(g){
+  let titles=[]; try{ titles=JSON.parse(g.dataset.wiki||"[]"); }catch(e){}
+  const id=g.id.slice(2);
+  if(!titles.length){ $("gn-"+id).textContent="תמונות נוספות באתר הרשמי (בקישור למטה)"; return; }
+  const urls=[]; const seen=new Set();
+  const add=u=>{ if(!u) return; if(u.startsWith("//")) u="https:"+u; const k=u.split("/").pop().replace(/^\d+px-/,""); if(seen.has(k)) return; seen.add(k); urls.push(u); };
+  const big=u=>u?u.replace(/\/(\d+)px-/,"/640px-"):u;
+  await Promise.all(titles.map(async t=>{
+    try{ const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t)); if(r.ok){ const j=await r.json(); add(big(j.thumbnail&&j.thumbnail.source)); } }catch(e){}
+  }));
+  try{
+    const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/media-list/"+encodeURIComponent(titles[0]));
+    if(r.ok){ const j=await r.json();
+      (j.items||[]).filter(it=>it.type==="image" && it.srcset && !/\.svg/i.test(it.title||"") && !/(logo|map|icon|flag|coat)/i.test(it.title||"")).slice(0,6)
+        .forEach(it=>{ const s=it.srcset[it.srcset.length-1]||it.srcset[0]; add(s&&s.src); });
+    }
+  }catch(e){}
+  const pick=urls.slice(0,7);
+  if(!pick.length){ $("gn-"+id).textContent="לא הצלחנו לטעון תמונות כרגע. יש תמונות בקישורים למטה"; return; }
+  g.innerHTML = pick.map(u=>`<img loading="lazy" src="${esc(u)}" alt="${esc(ATTR[id]?ATTR[id].name:"")}" onerror="this.remove()" onclick="lb(this.src)">`).join("");
+  $("gn-"+id).innerHTML = `תמונות: <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(titles[0])}" target="_blank" rel="noopener">ויקיפדיה / Wikimedia Commons</a> · גוללים הצידה לעוד תמונות`;
+}
+function lb(src){ $("lbImg").src=src.replace(/\/(\d+)px-/,"/1280px-"); $("lightbox").classList.add("on"); }
+
+/* ============================== LIVE PLAN (rules) ============================== */
+const optLabel=(pid,oid)=>{ const o=POLLS[pid].options.find(x=>x[0]===oid); return o?o[1]:oid; };
+function lockOf(pid){
+  if(!CONFIG.ADMIN_HASH) return null;
+  let v=null;
+  for(const e of ENTRIES){ if(e.kind==="lock" && e.key===pid && e.extra && e.extra.h===CONFIG.ADMIN_HASH) v=e.value||null; }
+  return v;
+}
+function winner(pid){
+  const L=lockOf(pid); if(L) return {opt:L,st:"lock"};
+  const c=pollCounts(pid); const def=POLLS[pid].options[0][0];
+  let best=null,bn=0,tie=false;
+  POLLS[pid].options.forEach(o=>{ const n=c[o[0]].length; if(n>bn){best=o[0];bn=n;tie=false;} else if(n && n===bn) tie=true; });
+  if(!best) return {opt:def,st:"def"};
+  if(tie) return {opt:def,st:"tie",tied:POLLS[pid].options.filter(o=>c[o[0]].length===bn).map(o=>o[1])};
+  return {opt:best,st:"maj",n:bn};
+}
+function stChip(w){
+  if(w.st==="lock") return '<span class="st lock">🔒 נעול</span>';
+  if(w.st==="maj")  return `<span class="st maj">🏆 לפי רוב (${w.n})</span>`;
+  if(w.st==="tie")  return '<span class="st tie">⚖️ תיקו, ממתין להכרעה</span>';
+  return '<span class="st def">⏳ עוד אין קולות</span>';
+}
+function kosherMode(){
+  const c=pollCounts("kosher"); const yes=c.yes.length, pref=c.prefer.length, no=c.no.length;
+  const L=lockOf("kosher"); if(L) return L!=="no";
+  return yes>0 || (yes+pref>no && yes+pref>0);
+}
+function dropped(id){
+  const m=Object.values(latest("rate",id)); const skip=m.filter(e=>e.value==="skip").length;
+  return m.length>=3 && skip>m.length/2;
+}
+function acceptedSugg(){
+  return list("suggest").filter(s=>Object.values(latest("svote",String(s.id))).filter(e=>e.value==="up").length>=4);
+}
+function computePlan(){
+  const K=kosherMode();
+  const kos='<span class="st kos">✡️ כשר</span>', drop=id=>`<span class="st drop">👎 ירד לפי דירוג</span>`;
+  const I=(t,n,why,chips)=>({t,n,why:why||"",chips:chips||""});
+  const days=[];
+  // Day 1
+  const bath=winner("bath"), first=winner("first");
+  const d1=[I("07:00","נחיתה, ו-2 מוניות למלון"),I("08:30","מזוודות במלון וארוחת בוקר")];
+  if(bath.opt==="wed" && !dropped("szechenyi")) d1.push(I("10:30","מרחצאות סצ'ני ♨️","עד בערך 14:30",stChip(bath)));
+  else if(bath.opt==="fri" && !dropped("szechenyi")) d1.push(I("10:30","שדרות אנדראשי ובית קפה","סצ'ני עבר לשישי",stChip(bath)));
+  else d1.push(I("10:30","בוקר חופשי ליד המלון","בלי מרחצאות",dropped("szechenyi")?drop():stChip(bath)));
+  d1.push(I("15:00","צ'ק-אין ומנוחה"));
+  if(!dropped("danube")) d1.push(I("17:30","הדנובה בערב 🌉")); else d1.push(I("17:30","זמן חופשי","טיילת הדנובה ירדה",drop()));
+  let fd={trofea:"טרופאה גריל",hanna:"חנה (כשר)",light:"ארוחה קלילה ליד המלון"}[first.opt], fdc=stChip(first), fdw="";
+  if(K && first.opt==="trofea"){ fd="חנה (כשר)"; fdc+=kos; fdw="הוחלף מטרופאה בגלל כשרות"; }
+  if(K && first.opt==="light"){ fd="ארוחה קלילה כשרה: Kosher MeatUp"; fdc+=kos; }
+  d1.push(I("19:30",fd,fdw,fdc));
+  days.push({d:"רביעי 27.1",title:"קבלת פנים חמה",items:d1});
+  // Day 2
+  const city=winner("city"), cpl=winner("couples");
+  const cityName={segway:"סיור סגוויי 🛴",hopon:"אוטובוס תיירים 🚌",walk:"סיור רגלי מודרך 🚶",boat:"שייט יום בדנובה ⛴️"}[city.opt];
+  const d2=[I("10:00",cityName,"",stChip(city))];
+  if(!dropped("market")) d2.push(I("12:30","צהריים בשוק הגדול 🥨",K?"מי ששומר כשרות: צהריים כשרים ב-Kosher MeatUp":"")); else d2.push(I("12:30","צהריים בעיר","השוק ירד",drop()));
+  if(!dropped("castle")) d2.push(I("14:30","הטירה ומצודת הדייגים בשקיעה 🏰")); else d2.push(I("14:30","זמן חופשי","הטירה ירדה",drop()));
+  if(cpl.opt==="thu"||cpl.opt==="both") d2.push(I("20:00","ערב זוגי 💛","כל זוג לדרכו",stChip(cpl)));
+  else d2.push(I("19:30",K?"ארוחה משפחתית בכרמל (כשר)":"ארוחה משפחתית","",stChip(cpl)+(K?kos:"")));
+  days.push({d:"חמישי 28.1",title:"יום עיר",items:d2});
+  // Day 3
+  const nat=winner("nature"), bd=winner("bday");
+  const d3=[I("08:30","ארוחת בוקר חגיגית והפתעה למוטי 🎂")];
+  if(nat.opt==="hills" && !dropped("hills")) d3.push(I("09:30","גבעות בודה: רכבות, תצפית ורכבל 🌲","",stChip(nat)));
+  else if(nat.opt==="bend" && !dropped("bend")) d3.push(I("08:30","יום שלם בעיקול הדנובה ⛰️","חוזרים בערך ב-17:00",stChip(nat)));
+  else d3.push(I("10:00","בוקר רגוע בעיר","",nat.opt==="rest"?stChip(nat):drop()));
+  if(bath.opt==="fri" && !dropped("szechenyi")) d3.push(I("14:30","מרחצאות סצ'ני ♨️","פתוח עד 22:00",stChip(bath)));
+  else if(nat.opt!=="bend") d3.push(I("15:00","מנוחה וספא במלון"));
+  let bn,bw="",bc=stChip(bd);
+  if(bd.opt==="cruise"){ bn="שייט ארוחת ערב על הדנובה 🛳️"; if(K){ bw="לבדוק מראש שייט שמגיש אוכל כשר. אם אין, עוברים לארוחת שבת כשרה"; bc+=kos; } }
+  else if(bd.opt==="shabbat"){ bn="ארוחת שבת כשרה: כרמל או חנה"; bw="משלמים מראש"; bc+=kos; }
+  else if(bd.opt==="steak"){ bn=K?"מסעדה בשרית כשרה: כרמל":"מסעדת סטייקים"; if(K) bc+=kos; }
+  else { bn="ארוחת הפתעה 🤫"; bw="מארגנים בשקט, בלי לגלות למוטי"; if(K) bc+=kos; }
+  if(dropped("cruise") && bd.opt==="cruise"){ bn=K?"ארוחת שבת כשרה: כרמל או חנה":"מסעדה טובה בעיר"; bc=drop(); }
+  d3.push(I("19:30",bn,bw,bc));
+  days.push({d:"שישי 29.1 🎂",title:"היום של מוטי",items:d3});
+  // Day 4
+  const sat=winner("sat");
+  const d4=[I("08:30","ארוחת בוקר בנחת")];
+  if(cpl.opt==="satam"||cpl.opt==="both") d4.push(I("09:30","קפה זוגי ☕","",stChip(cpl)));
+  if((sat.opt==="skipout") || dropped("outlet")) d4.push(I("11:00","בוקר בעיר: רחוב ואצי והבזיליקה","בלי אאוטלט",sat.opt==="skipout"?stChip(sat):drop()));
+  else if(sat.opt==="taxi") d4.push(I("11:30","מוניות לאאוטלט 🛍️","חוזרים למלון לקחת מזוודות, ואז לשדה",stChip(sat)));
+  else d4.push(I("11:00","ואן פרטי: מלון ← אאוטלט 🛍️ ← שדה","המזוודות נשארות בוואן",stChip(sat)));
+  d4.push(I("15:30","לשדה התעופה ✈️"));
+  days.push({d:"שבת 30.1",title:"קניות וטסים",items:d4});
+  // accepted suggestions
+  const map={"רביעי 27.1":0,"חמישי 28.1":1,"שישי 29.1":2,"שבת 30.1":3}; const floating=[];
+  acceptedSugg().forEach(s=>{ const x=s.extra||{}; const it=I("➕",x.title,(x.instead?"במקום: "+x.instead+". ":"")+"הציע/ה "+s.author,'<span class="st new">✨ הצעה שהתקבלה</span>');
+    if(map[x.when]!==undefined) days[map[x.when]].items.push(it); else floating.push(it); });
+  return {days,K,floating};
+}
+function renderPlan(){
+  const P=computePlan();
+  const c=pollCounts("kosher");
+  $("kosherBanner").innerHTML = P.K ? `<div class="kbanner">✡️ <b>מצב כשר פעיל:</b> כל הארוחות המשותפות בתוכנית כשרות (רק כשר: ${c.yes.length} · מעדיפים כשר: ${c.prefer.length} · לא צריך: ${c.no.length})</div>` : "";
+  const itemHTML=it=>`<div class="pitem"><span class="pt">${esc(it.t)}</span><span class="pn">${esc(it.n)}</span>${it.chips}${it.why?`<span class="why">${esc(it.why)}</span>`:""}</div>`;
+  $("planGrid").innerHTML = P.days.map(d=>`<div class="pday"><h4><small>${esc(d.d)}</small>${esc(d.title)}</h4>${d.items.map(itemHTML).join("")}</div>`).join("")
+    + (P.floating.length?`<div class="pday"><h4><small>ייכנסו ליום שמתאים</small>הצעות שהתקבלו</h4>${P.floating.map(itemHTML).join("")}</div>`:"");
+}
+
+/* ============================== ADMIN (lock decisions) ============================== */
+async function sha(t){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+let ADMIN_H = sessionStorage.getItem("bp-moti60-admin")||"";
+async function adminLogin(){
+  const pw=prompt("סיסמת המארגנת:"); if(!pw) return;
+  const h=await sha("moti60:"+pw);
+  if(!CONFIG.ADMIN_HASH){ prompt("עוד לא הוגדרה סיסמה. העתיקו את הקוד הזה לשדה ADMIN_HASH בראש הקובץ index.html, והעלו שוב:",h); return; }
+  if(h!==CONFIG.ADMIN_HASH){ toast("סיסמה שגויה"); return; }
+  ADMIN_H=h; sessionStorage.setItem("bp-moti60-admin",h); renderAdmin(true); toast("ברוכה הבאה, מארגנת 👑");
+}
+function renderAdmin(force){
+  if(!ADMIN_H || ADMIN_H!==CONFIG.ADMIN_HASH) return;
+  if(!force && document.activeElement && document.activeElement.tagName==="SELECT" && $("adminBox").contains(document.activeElement)) return;
+  $("adminBox").innerHTML = Object.keys(POLLS).map(pid=>{
+    const L=lockOf(pid), w=winner(pid);
+    return `<div class="row"><span style="flex:1;min-width:200px">${esc(POLLS[pid].q)}</span>
+      <select id="lk-${pid}"><option value="">🔓 פתוח להצבעה</option>${POLLS[pid].options.map(o=>`<option value="${o[0]}" ${L===o[0]?"selected":""}>🔒 ${esc(o[1])}</option>`).join("")}</select>
+      <button class="btn" onclick="setLock('${pid}')">שמירה</button>
+      <span style="font-size:13px;color:var(--soft)">מוביל: ${esc(optLabel(pid,w.opt))}</span></div>`;
+  }).join("");
+}
+function setLock(pid){ const v=$("lk-"+pid).value; save("lock",pid,v,{h:ADMIN_H}); }
+
+/* ============================== START ============================== */
+renderStatic();
+loadAll();
+if(!ME) setTimeout(openName,600); else $("meName").textContent=ME;
+if(REMOTE){ setInterval(loadAll,12000); window.addEventListener("focus",loadAll); }
+</script>
+</body>
+</html>
